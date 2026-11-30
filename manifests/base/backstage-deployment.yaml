@@ -57,7 +57,13 @@ spec:
         - name: K8S_CLUSTER_URL
           value: https://kubernetes.default.svc
         - name: K8S_CLUSTER_NAME
-          value: poc-kafka 
+          value: poc-kafka
+        # Token compartido con la consola del harness externo (Secret creado fuera del repo).
+        - name: HARNESS_CONSOLA_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: harness-consola-token
+              key: token
         envFrom:
         - secretRef:
             name: postgres-secrets
