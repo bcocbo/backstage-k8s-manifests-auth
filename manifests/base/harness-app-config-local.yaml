@@ -16,5 +16,7 @@ data:
         /harness-consola:
           target: http://harness-consola.harness-poc.svc.cluster.local
           changeOrigin: true
+          # Reenvia la sesion del usuario: la consola la valida contra Kaizen antes de responder.
+          credentials: forward
           headers:
             x-consola-token: ${HARNESS_CONSOLA_TOKEN}
