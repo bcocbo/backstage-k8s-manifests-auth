@@ -1,5 +1,5 @@
 # Configuracion extra del Backstage de la PoC Harness, montada como /app/app-config.local.yaml.
-# Permite registrar plantillas (Template) por URL.
+# Permite registrar plantillas (Template) por URL y expone la consola del harness externo por el proxy.
 apiVersion: v1
 kind: ConfigMap
 metadata:
@@ -10,3 +10,11 @@ data:
     catalog:
       rules:
         - allow: [Component, System, API, Resource, Location, Template]
+    proxy:
+      endpoints:
+        # Consola del harness externo (harness-poc). El proxy exige sesion de Backstage y agrega el token compartido.
+        /harness-consola:
+          target: http://harness-consola.harness-poc.svc.cluster.local
+          changeOrigin: true
+          headers:
+            x-consola-token: ${HARNESS_CONSOLA_TOKEN}
